@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya Sangal | Filmmaker & Director</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0B0B0B;
+            --text-main: #F5F5F5;
+            --text-muted: #888888;
+            --font-family: 'Inter', sans-serif;
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: var(--text-main);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--text-muted);
+        }
+
+        img, video {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 400;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 300;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #222;
+            padding-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            margin-top: 1rem;
+        }
+
+        p {
+            font-weight: 300;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* Layout & Spacing */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        section {
+            padding: 10vh 0;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-color);
+            z-index: 100;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .logo {
+            font-weight: 500;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            margin-bottom: 2rem;
+            color: var(--text-main);
+        }
+
+        .hero-desc {
+            max-width: 600px;
+            font-size: 1.25rem;
+            line-height: 1.6;
+        }
+
+        /* Grid Layout */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 4rem 2rem;
+        }
+
+        /* Cards */
+        .card {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .media-container {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #111;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .card:hover .media-container {
+            transform: scale(1.02);
+        }
+
+        .media-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .media-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Autoplay Video on Desktop Hover */
+        @media (hover: hover) and (pointer: fine) {
+            .card:hover .media-container img {
+                opacity: 0;
+            }
+            .card:hover .media-container video {
+                opacity: 1;
+            }
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            aspect-ratio: 4 / 5;
+            background: #111;
+            object-fit: cover;
+        }
+
+        .about-text {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+
+        /* Contact Section */
+        #contact {
+            padding-bottom: 20vh;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Fade-in Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal (Lightbox) Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(11, 11, 11, 0.95);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: var(--text-muted);
+            font-size: 2.5rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--text-main);
+        }
+
+        .iframe-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .iframe-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; 
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Aditya Sangal</div>
+        <div class="nav-links">
+            <a href="#ai-films">AI Films</a>
+            <a href="#live-action">Live Action</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero -->
+        <section id="hero" class="fade-in">
+            <h1>Aditya Sangal</h1>
+            <p class="subtitle">AI Filmmaker &bull; Director</p>
+            <p class="hero-desc">
+                I create films using both AI and traditional filmmaking. From AI-native stories to real-world productions, my focus is always on compelling visual storytelling.
+            </p>
+        </section>
+
+        <!-- AI Films -->
+        <section id="ai-films" class="fade-in">
+            <h2>AI Films</h2>
+            <div class="project-grid">
+                
+                <!-- Project Card 1 joker (Replace 'dQw4w9WgXcQ' with your YouTube Video ID) -->
+                <div class="card" onclick="openVideo('O06PaKhsiJY')" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                    <div class="media-container">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop" alt="Project 1 Thumbnail" loading="lazy">
+                        <!-- Keep this video tag ONLY if you plan to host short .mp4 hover clips -->
+                    </div>
+                    <h3>Project Title One</h3>
+                    <p class="project-desc">A surreal exploration of memory generated through latent diffusion.</p>
+                </div>
+
+                <!--spiderman Project Card 2 -->
+                <div class="card" onclick="openVideo('vQlktmEtYS4')" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                    <div class="media-container">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1000&auto=format&fit=crop" alt="Project 2 Thumbnail" loading="lazy">
+                        <video muted loop playsinline preload="none">
+                            <source src="hover-loop-2.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <h3>Project Title Two</h3>
+                    <p class="project-desc">Sci-fi narrative driven by custom AI models.</p>
+                </div>
+
+                 <!--  merci token Project Card 3 -->
+                <div class="card" onclick="openVideo('/lFejKWV_O2A')" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                    <div class="media-container">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1000&auto=format&fit=crop" alt="Project 2 Thumbnail" loading="lazy">
+                        
+                    </div>
+                    <h3>Project Title Two</h3>
+                    <p class="project-desc">Sci-fi narrative driven by custom AI models.</p>
+                </div>
+
+                 <!-- casino Project Card 4 -->
+                <div class="card" onclick="openVideo('Z-D9OmAUeb4')" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                    <div class="media-container">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1000&auto=format&fit=crop" alt="Project 2 Thumbnail" loading="lazy">
+                    
+                    </div>
+                    <h3>Project Title Two</h3>
+                    <p class="project-desc">Sci-fi narrative driven by custom AI models.</p>
+                </div>
+
+                 <!-- trumph Project Card 5 -->
+                <div class="card" onclick="openVideo('61e6c2RFpLI')" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                    <div class="media-container">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1000&auto=format&fit=crop" alt="Project 2 Thumbnail" loading="lazy">
+                       
+                    </div>
+                    <h3>Project Title Two</h3>
+                    <p class="project-desc">Sci-fi narrative driven by custom AI models.</p>
+                </div>
+
+                 <!-- human verification Project Card 6 -->
+                <div class="card" onclick="openVideo('GrRGfU05dW4')" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                    <div class="media-container">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1000&auto=format&fit=crop" alt="Project 2 Thumbnail" loading="lazy">
+                        <video muted loop playsinline preload="none">
+                            <source src="hover-loop-2.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <h3>Project Title Two</h3>
+                    <p class="project-desc">Sci-fi narrative driven by custom AI models.</p>
+                </div>
+
+                  <!-- captain coat Project Card 7 -->
+                <div class="card" onclick="openVideo('HSCvrStgmig')" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                    <div class="media-container">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1000&auto=format&fit=crop" alt="Project 2 Thumbnail" loading="lazy">
+                        <video muted loop playsinline preload="none">
+                            <source src="hover-loop-2.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <h3>Project Title Two</h3>
+                    <p class="project-desc">Sci-fi narrative driven by custom AI models.</p>
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- Live Action -->
+        <section id="live-action" class="fade-in">
+            <h2>Live Action</h2>
+            <div class="project-grid">
+                
+                <!-- assholes Project Card 8 -->
+                <div class="card" onclick="openVideo('hKsFmRAEju64')" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                    <div class="media-container">
+                        <img src="https://images.unsplash.com/photo-1580130281320-0ef0754f2bf7?q=80&w=1000&auto=format&fit=crop" alt="Project 3 Thumbnail" loading="lazy">
+                        
+                    </div>
+                    <h3>Commercial Campaign</h3>
+                    <p class="project-desc">Brand film for a lifestyle apparel company.</p>
+                </div>
+
+                <!-- oaff Project Card 9 -->
+                <div class="card" onclick="openVideo('ckeFYTw-Ud8')" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                    <div class="media-container">
+                        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1000&auto=format&fit=crop" alt="Project 4 Thumbnail" loading="lazy">
+                       
+                    </div>
+                    <h3>Documentary Short</h3>
+                    <p class="project-desc">Real-world storytelling focusing on artisan culture.</p>
+                </div>
+
+                <!-- he proposed Project Card 10 -->
+                <div class="card" onclick="openVideo('x1qLHhAa6oE')" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                    <div class="media-container">
+                        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1000&auto=format&fit=crop" alt="Project 4 Thumbnail" loading="lazy">
+                       
+                    </div>
+                    <h3>Documentary Short</h3>
+                    <p class="project-desc">Real-world storytelling focusing on artisan culture.</p>
+                </div>
+                
+                <!-- man I trust Project Card 11 -->
+                <div class="card" onclick="openVideo('DDpYIHAVmsI')" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                    <div class="media-container">
+                        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1000&auto=format&fit=crop" alt="Project 4 Thumbnail" loading="lazy">
+                       
+                    </div>
+                    <h3>Documentary Short</h3>
+                    <p class="project-desc">Real-world storytelling focusing on artisan culture.</p>
+                </div>
+
+                 <!-- hindi kavita Project Card 11 -->
+                <div class="card" onclick="openVideo('1cP6TbzgzXU')" onmouseenter="playPreview(this)" onmouseleave="pausePreview(this)">
+                    <div class="media-container">
+                        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1000&auto=format&fit=crop" alt="Project 4 Thumbnail" loading="lazy">
+                       
+                    </div>
+                    <h3>Documentary Short</h3>
+                    <p class="project-desc">Real-world storytelling focusing on artisan culture.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="fade-in">
+            <h2>About</h2>
+            <div class="about-content">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop" alt="Aditya Sangal Portrait" class="about-image" loading="lazy">
+                <div class="about-text">
+                    "I left a career in computer engineering to pursue filmmaking. Today I create cinematic stories across AI and live-action mediums, combining technology with storytelling."
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="fade-in">
+            <h2>Contact</h2>
+            <div class="contact-links">
+                <a href="mailto:hello@example.com">Email</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Video Modal Lightbox -->
+    <div id="video-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="iframe-container">
+                <iframe id="youtube-player" src="" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Intersection Observer for gentle fade-in animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Hover Video Playback Logic (Desktop Only)
+        const isHoverSupported = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        function playPreview(card) {
+            if (!isHoverSupported) return;
+            const video = card.querySelector('video');
+            if (video && video.currentSrc) { // Only play if a source is actually provided
+                const playPromise = video.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => console.log("Hover preview interrupted"));
+                }
+            }
+        }
+
+        function pausePreview(card) {
+            if (!isHoverSupported) return;
+            const video = card.querySelector('video');
+            if (video && video.currentSrc) {
+                video.pause();
+                video.currentTime = 0; 
+            }
+        }
+
+        // YouTube Modal Logic
+        const modal = document.getElementById('video-modal');
+        const ytPlayer = document.getElementById('youtube-player');
+
+        function openVideo(videoId) {
+            ytPlayer.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 10);
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                ytPlayer.src = ''; 
+            }, 300); 
+            document.body.style.overflow = ''; 
+        }
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
